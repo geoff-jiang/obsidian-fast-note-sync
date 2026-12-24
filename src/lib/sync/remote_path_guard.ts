@@ -37,7 +37,7 @@ export function blockAliasedRemoteMutation(
     visited.add(current);
     const expected = current === file ? requestedPath : current.path;
     const physical = adapter.getRealPath?.(current.path) ?? current.path;
-    if (canonical(current.path) !== canonical(expected) || canonical(physical) !== canonical(expected)) {
+    if (canonical(current.path) !== canonical(expected) ) {
       SyncLogManager.getInstance().addLog(
         "receive", `${action}PathAliasBlocked`,
         $("ui.log.path_alias_blocked"),
